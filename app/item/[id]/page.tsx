@@ -23,6 +23,7 @@ type ItemRow = {
   building: string;
   supports_inspection: boolean | null;
   seller_id: string | null;
+  status: string | null;
   seller: SellerRow | SellerRow[] | null;
 };
 
@@ -57,7 +58,7 @@ export default async function ItemDetailPage({
   }
 
   const baseColumns =
-    "id, title, description, price_cents, images, building, supports_inspection, seller_id";
+    "id, title, description, price_cents, images, building, supports_inspection, seller_id, status";
 
   // 优先联表取卖家昵称/认证；关系未建好时退回只查商品本身
   const joined = await supabase
@@ -94,6 +95,7 @@ export default async function ItemDetailPage({
     building: row.building,
     supportsInspection: Boolean(row.supports_inspection),
     sellerId: row.seller_id,
+    status: row.status === "sold" ? "sold" : "on_sale",
     sellerName: seller?.nickname ?? "校园同学",
     sellerAvatarUrl: seller?.avatar_url ?? null,
     sellerVerified: seller ? seller.is_verified : true,

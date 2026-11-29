@@ -40,6 +40,7 @@ export type ItemDetail = {
   images: string[];
   building: string;
   supportsInspection: boolean;
+  status: "on_sale" | "sold";
   sellerId: string | null;
   sellerName: string;
   sellerAvatarUrl: string | null;
@@ -56,6 +57,7 @@ const FALLBACK_IMAGE = "/images/item-digital.svg";
 export default function ItemDetailView({ product }: ItemDetailViewProps) {
   const images =
     product.images.length > 0 ? product.images.slice(0, 3) : [FALLBACK_IMAGE];
+  const sold = product.status === "sold";
   const [activeImage, setActiveImage] = useState(0);
   const [cardOpen, setCardOpen] = useState(true);
   const [favorited, setFavorited] = useState(false);
@@ -386,12 +388,19 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
               </span>
             </p>
 
-            {product.supportsInspection ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#8BC34A] px-3 py-1.5 text-[13px] font-medium text-white">
-                <ShieldCheck size={14} strokeWidth={2.4} aria-hidden="true" />
-                支持当面验货
-              </span>
-            ) : null}
+            <div className="flex shrink-0 items-center gap-2">
+              {sold ? (
+                <span className="inline-flex items-center rounded-full bg-[#F1F2EF] px-3 py-1.5 text-[13px] font-medium text-[#8A928A]">
+                  已售出
+                </span>
+              ) : null}
+              {product.supportsInspection ? (
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#8BC34A] px-3 py-1.5 text-[13px] font-medium text-white">
+                  <ShieldCheck size={14} strokeWidth={2.4} aria-hidden="true" />
+                  支持当面验货
+                </span>
+              ) : null}
+            </div>
           </div>
 
           <h2 className="mt-3 text-[20px] font-semibold leading-7 text-[#1F2937]">
@@ -461,9 +470,14 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
           <button
             type="button"
             onClick={() => setPurchaseOpen(true)}
-            className="flex h-11 flex-1 items-center justify-center rounded-full bg-[#F7F7F5] text-[14px] font-medium text-[#1F2937]"
+            disabled={sold}
+            className={`flex h-11 flex-1 items-center justify-center rounded-full text-[14px] font-medium disabled:opacity-100 ${
+              sold
+                ? "bg-[#F2F3F0] text-[#A6AEA6]"
+                : "bg-[#F7F7F5] text-[#1F2937]"
+            }`}
           >
-            立即购买
+            {sold ? "已售出" : "立即购买"}
           </button>
           <button
             type="button"

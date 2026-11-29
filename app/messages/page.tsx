@@ -94,7 +94,7 @@ export default function MessagesPage() {
 
     const rows = (data ?? []) as unknown as ConversationRow[];
 
-    let last: Record<number, ChatMessageRow> = {};
+    const last: Record<number, ChatMessageRow> = {};
     if (rows.length > 0) {
       const { data: messageRows } = await client
         .from(MESSAGES_TABLE)

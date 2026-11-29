@@ -7,7 +7,7 @@
 - **产品**：丽院小集市，校园二手交易平台 MVP。
 - **形态**：移动端优先的 Web 页面；桌面端显示为居中的手机宽度容器（`max-w-[430px]`）。
 - **目标**：让本校学生用最低门槛完成“浏览商品 → 按宿舍楼筛选 → 发布闲置 → 联系卖家 → 线下交易”。
-- **当前阶段**：UI 全部完成；首页、详情页、发布页已接 Supabase（`Items` + `item_images` + 匿名登录存档）；消息页、我的页仍是 mock；下一步把消息与个人中心落库。
+- **当前阶段**：功能闭环已完成并接真实 Supabase（商品、档案、聊天、收藏、订单、头像）；代码已推 GitHub，**只差 Vercel 部署与手机实机验收**。
 
 ## 2. 角色与协作方式
 
@@ -138,15 +138,16 @@
 - 移动端按 375px 宽度自测，不能横向滚动。
 - 不引入过度抽象；MVP 优先可读、可改、能跑通。
 
-## 10. 常用命令（脚手架完成后）
+## 10. 常用命令
 
 ```bash
-npm run dev
-npm run build
-npm run lint
-npx supabase db reset
-npx supabase gen types typescript --local > types/database.ts
+npm run dev            # 本地开发，监听 0.0.0.0:3000（手机同 Wi-Fi 可用局域网 IP 访问）
+npm run build          # 生产构建
+npm run lint           # ESLint（当前 0 error / 19 warning）
+npx tsc --noEmit       # 类型检查
 ```
+
+> 未配置本地 Supabase CLI（`supabase db reset` / `gen types` 暂时用不了），数据库变更通过 `supabase/migrations/` 在 Dashboard SQL Editor 手动执行。
 
 环境变量：
 
@@ -187,7 +188,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 | `public/images/` | 商品图/SVG 占位图 | 替换真实商品图时放这里 |
 | `lib/mock-conversations.ts` | 消息页 mock 会话与初始消息 | 接 Supabase 后替换或删除 |
 | `lib/unread-store.ts` | 已读会话集合 + 未读总数（导航与列表共用，写 sessionStorage） | 接 Supabase 后改由已读状态驱动 |
-| `lib/mock-profile.ts` | 我的页 mock 昵称、认证状态、统计数字 | 接 Supabase 后替换或删除 |
+| `lib/mock-profile.ts` | 只剩 `FAQ` 常量（帮助页用） | 已不涉及用户数据 |
+| `README.md` | 启动/环境变量/迁移顺序/部署说明 | 与实现同步维护 |
+| `eslint.config.mjs` | ESLint flat config | `react-hooks/set-state-in-effect` 降为 warning |
 | `lib/supabase.ts` | 浏览器 Supabase 单例 + 表名/桶名常量 | 已实现 |
 | `lib/auth.tsx` | 匿名登录 + 档案上下文（`useAuth`），无档案自动跳 `/onboarding` | 已实现 |
 | `lib/chat.ts` | 会话查/建、消息读取与发送、时间格式化 | 已实现 |

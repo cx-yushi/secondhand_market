@@ -90,13 +90,17 @@ export default function MyPostsPage() {
     const nextStatus = (item.status ?? "on_sale") === "on_sale" ? "sold" : "on_sale";
     setUpdatingId(item.id);
 
-    const { error: updateError } = await client
+    const { data: updated, error: updateError } = await client
       .from(ITEMS_TABLE)
       .update({ status: nextStatus })
-      .eq("id", item.id);
+      .eq("id", item.id)
+      .select("id");
 
     if (updateError) {
       setError(`更新失败：${updateError.message}`);
+    } else if (!updated || updated.length === 0) {
+      // RLS 拦掉时 PostgREST 返回空数组，不会抛 error，这里显式当作失败
+      setError("更新失败：没有权限修改这条商品（请确认商品属于当前账号）");
     } else {
       setItems((prev) =>
         prev.map((row) =>

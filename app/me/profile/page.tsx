@@ -80,13 +80,18 @@ export default function ProfileEditPage() {
 
     const { data } = client.storage.from(AVATARS_BUCKET).getPublicUrl(path);
 
-    const { error: updateError } = await client
+    const { data: updated, error: updateError } = await client
       .from(PROFILES_TABLE)
       .update({ avatar_url: data.publicUrl })
-      .eq("id", user.id);
+      .eq("id", user.id)
+      .select("id");
 
-    if (updateError) {
-      setFormError(`保存头像失败：${updateError.message}`);
+    if (updateError || !updated || updated.length === 0) {
+      setFormError(
+        updateError
+          ? `保存头像失败：${updateError.message}`
+          : "保存头像失败：没有权限更新当前档案",
+      );
       setUploading(false);
       return;
     }
@@ -114,13 +119,16 @@ export default function ProfileEditPage() {
     setSaving(true);
     setFormError("");
 
-    const { error } = await supabase
+    const { data: updated, error } = await supabase
       .from(PROFILES_TABLE)
       .update({ nickname: value, dorm_building: building })
-      .eq("id", user.id);
+      .eq("id", user.id)
+      .select("id");
 
-    if (error) {
-      setFormError(`保存失败：${error.message}`);
+    if (error || !updated || updated.length === 0) {
+      setFormError(
+        error ? `保存失败：${error.message}` : "保存失败：没有权限更新当前档案",
+      );
       setSaving(false);
       return;
     }

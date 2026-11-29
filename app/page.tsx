@@ -106,6 +106,7 @@ export default function HomePage() {
         .from(ITEMS_TABLE)
         .select("*")
         .eq("building", building)
+        .eq("status", "on_sale")
         .order("created_at", { ascending: false })
         .limit(20);
 
