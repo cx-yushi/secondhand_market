@@ -86,23 +86,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async function init() {
       if (!client) return;
 
-      const {
-        data: { session },
-      } = await client.auth.getSession();
+      let session: Awaited<
+        ReturnType<typeof client.auth.getSession>
+      >["data"]["session"] = null;
+
+      try {
+        const result = await client.auth.getSession();
+        session = result.data.session;
+      } catch (sessionError) {
+        if (!active) return;
+        setError(
+          `读取登录状态失败：${
+            sessionError instanceof Error ? sessionError.message : "未知错误"
+          }（浏览器是否拦截了本地存储或第三方请求？）`,
+        );
+        setLoading(false);
+        return;
+      }
 
       let currentUser = session?.user ?? null;
 
       if (!currentUser) {
-        const { data, error: signInError } =
-          await client.auth.signInAnonymously();
+        let signInResult: Awaited<
+          ReturnType<typeof client.auth.signInAnonymously>
+        >;
+
+        try {
+          signInResult = await client.auth.signInAnonymously();
+        } catch (thrownError) {
+          if (!active) return;
+          setError(
+            `登录请求失败：${
+              thrownError instanceof Error ? thrownError.message : "未知错误"
+            }（浏览器可能拦截了发往 supabase.co 的请求）`,
+          );
+          setLoading(false);
+          return;
+        }
+
+        const { data, error: signInError } = signInResult;
 
         if (signInError) {
           if (!active) return;
 
+          const message = signInError.message.toLowerCase();
           setError(
-            signInError.message.toLowerCase().includes("disabled")
+            message.includes("disabled")
               ? "匿名登录未开启：请在 Supabase → Authentication → Sign In / Providers 打开 Anonymous sign-ins"
-              : `登录失败：${signInError.message}`,
+              : message.includes("abort") || message.includes("timeout")
+                ? "连接 Supabase 超时：请检查网络（代理、防火墙或校园网可能拦截了 supabase.co）"
+                : `登录失败：${signInError.message}`,
           );
           setLoading(false);
           return;
