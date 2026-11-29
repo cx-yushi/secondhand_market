@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5E9DD"/>
+      <stop offset="1" stop-color="#E5CEBA"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#7A5B43" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="150" cy="150" r="110" fill="#FFF8F0" fill-opacity="0.34"/>
+  <circle cx="470" cy="460" r="150" fill="#D9BBA3" fill-opacity="0.22"/>
+  <g filter="url(#shadow)">
+    <path d="M240 170l-82 48 32 70 47-23v208h126V265l47 23 32-70-82-48c-20 30-41 43-60 43s-40-13-60-43z" fill="#FFF9F2" stroke="#D4B69D" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M240 170c20 30 41 43 60 43s40-13 60-43" fill="none" stroke="#D4B69D" stroke-width="4"/>
+    <path d="M290 330h20v143h-20z" fill="#EAD9C8" fill-opacity="0.7"/>
+  </g>
+  <text x="300" y="540" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="600" letter-spacing="6" fill="#8B6A52">穿搭</text>
+</svg>

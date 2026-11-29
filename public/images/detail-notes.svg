@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1EADF"/>
+      <stop offset="1" stop-color="#DDD2C0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#4A3E2E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#desk)"/>
+  <g transform="rotate(-5 300 300)" filter="url(#shadow)">
+    <rect x="88" y="58" width="424" height="484" rx="8" fill="#FCFAF2"/>
+    <rect x="88" y="58" width="424" height="484" rx="8" fill="none" stroke="#E8E1D4" stroke-width="2"/>
+    <text x="140" y="128" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#3C4A37">思政复习重点</text>
+    <path d="M140 152h320" stroke="#D9D2C4" stroke-width="2"/>
+    <text x="140" y="198" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6C675A">1. 思想道德与法治的关系</text>
+    <text x="140" y="238" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6C675A">2. 新时代爱国主义的基本要求</text>
+    <text x="140" y="278" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6C675A">3. 社会主义核心价值观</text>
+    <rect x="132" y="292" width="238" height="22" rx="4" fill="#FFE94A" fill-opacity="0.7"/>
+    <text x="140" y="338" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6C675A">4. 道德的功能与作用</text>
+    <text x="140" y="378" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6C675A">5. 依法行使权利与履行义务</text>
+    <path d="M140 420h280M140 446h250M140 472h300" stroke="#D9D2C4" stroke-width="2"/>
+    <text x="140" y="516" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#A49C8B">期末加油 · 笔记可一并赠送</text>
+  </g>
+  <g transform="rotate(24 470 460)">
+    <rect x="450" y="390" width="20" height="150" rx="10" fill="#2F5D45"/>
+    <rect x="450" y="380" width="20" height="26" rx="8" fill="#C7A97B"/>
+    <path d="M460 526l-10 22 20-6z" fill="#2F5D45"/>
+  </g>
+</svg>

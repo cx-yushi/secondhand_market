@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="desk" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#F2F4EA"/>
+      <stop offset="1" stop-color="#DBE0D0"/>
+    </radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5E8E4E"/>
+      <stop offset="1" stop-color="#3A6A36"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#162011" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#desk)"/>
+  <g transform="rotate(2 300 300)" filter="url(#shadow)">
+    <rect x="110" y="45" width="380" height="510" rx="12" fill="url(#cover)"/>
+    <rect x="132" y="67" width="336" height="466" rx="6" fill="none" stroke="#F5F1E5" stroke-opacity="0.14" stroke-width="2"/>
+    <circle cx="300" cy="225" r="112" fill="#FFFFFF" fill-opacity="0.06"/>
+    <text x="300" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="2" fill="#F8F6ED">CET-4</text>
+    <path d="M220 278h160" stroke="#F8F6ED" stroke-opacity="0.55" stroke-width="3"/>
+    <text x="300" y="372" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="700" fill="#F8F6ED">四级词汇</text>
+    <text x="300" y="422" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" fill="#DCEBD5">乱序版</text>
+    <text x="300" y="470" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#C9DDC1">高频词 · 真题例句</text>
+    <text x="300" y="516" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12" fill="#B8D0AF" letter-spacing="1">浙江教育出版社</text>
+  </g>
+</svg>

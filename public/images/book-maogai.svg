@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="desk" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#F6F0E6"/>
+      <stop offset="1" stop-color="#E2D8C8"/>
+    </radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B64237"/>
+      <stop offset="1" stop-color="#8C2A24"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#2A1410" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#desk)"/>
+  <g transform="rotate(-2 300 300)" filter="url(#shadow)">
+    <rect x="110" y="45" width="380" height="510" rx="12" fill="url(#cover)"/>
+    <rect x="132" y="67" width="336" height="466" rx="6" fill="none" stroke="#F5E7D2" stroke-opacity="0.16" stroke-width="2"/>
+    <rect x="150" y="94" width="300" height="58" rx="4" fill="#F3EBD9"/>
+    <text x="300" y="130" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#7C2A22">马克思主义理论研究和建设工程重点教材</text>
+    <path d="M160 270h280" stroke="#F3EBD9" stroke-opacity="0.38" stroke-width="2"/>
+    <text x="300" y="334" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="40" font-weight="700" fill="#FBF4E9">毛泽东思想</text>
+    <text x="300" y="382" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="600" fill="#F7EADB">和中国特色社会主义</text>
+    <text x="300" y="430" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#FBF4E9">理论体系概论</text>
+    <text x="300" y="478" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#EED9C8">2023年版</text>
+    <text x="300" y="516" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#E4C8B6" letter-spacing="2">本书编写组</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8F0DF"/>
+      <stop offset="1" stop-color="#EAD9BC"/>
+    </linearGradient>
+    <radialGradient id="light" cx="50%" cy="38%" r="40%">
+      <stop offset="0" stop-color="#FFF7D6" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#FFF7D6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#8A6A3E" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect width="600" height="600" fill="url(#light)"/>
+  <g filter="url(#shadow)">
+    <path d="M218 178h164l54 154H164z" fill="#FFF8E8" stroke="#D5BF98" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="292" y="332" width="16" height="146" rx="8" fill="#C7A576"/>
+    <ellipse cx="300" cy="500" rx="82" ry="18" fill="#D9B98B"/>
+    <path d="M238 500h124" stroke="#B9945D" stroke-width="14" stroke-linecap="round"/>
+    <path d="M218 332h164" stroke="#D5BF98" stroke-width="3"/>
+  </g>
+  <text x="300" y="552" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="600" letter-spacing="3" fill="#8A6A3E">宿舍好物</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="desk" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#F7F3EA"/>
+      <stop offset="1" stop-color="#E1DACD"/>
+    </radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#557F4D"/>
+      <stop offset="1" stop-color="#2B4E2E"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1B2418" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#desk)"/>
+  <g transform="rotate(-3 300 300)" filter="url(#shadow)">
+    <rect x="110" y="45" width="380" height="510" rx="12" fill="url(#cover)"/>
+    <rect x="132" y="67" width="336" height="466" rx="6" fill="none" stroke="#F5F1E5" stroke-opacity="0.16" stroke-width="2"/>
+    <circle cx="300" cy="225" r="88" fill="none" stroke="#F4F0E2" stroke-width="22" stroke-opacity="0.9"/>
+    <circle cx="300" cy="225" r="55" fill="#F4F0E2" fill-opacity="0.1"/>
+    <text x="300" y="372" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="700" fill="#F8F6ED">思想道德</text>
+    <text x="300" y="426" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="700" fill="#F8F6ED">与法治</text>
+    <text x="300" y="474" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#D9E6D2">2023年版</text>
+    <text x="300" y="512" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#BFD2B7" letter-spacing="2">高等教育出版社</text>
+  </g>
+</svg>

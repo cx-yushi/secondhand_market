@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="desk" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#F5F1E7"/>
+      <stop offset="1" stop-color="#DFD8C9"/>
+    </radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A7440"/>
+      <stop offset="1" stop-color="#274A2C"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1B2418" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#desk)"/>
+  <g transform="rotate(-2 300 300)" filter="url(#shadow)">
+    <rect x="110" y="45" width="380" height="510" rx="12" fill="url(#cover)"/>
+    <rect x="132" y="67" width="336" height="466" rx="6" fill="none" stroke="#F5F1E5" stroke-opacity="0.14" stroke-width="2"/>
+    <circle cx="410" cy="180" r="95" fill="#F4F0E2" fill-opacity="0.06"/>
+    <circle cx="410" cy="180" r="62" fill="none" stroke="#F4F0E2" stroke-opacity="0.13" stroke-width="2"/>
+    <path d="M160 292h280" stroke="#E8E2CD" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="300" y="370" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="700" fill="#F8F6ED">马克思主义</text>
+    <text x="300" y="426" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="700" fill="#F8F6ED">基本原理</text>
+    <text x="300" y="474" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#D9E6D2">2023年版</text>
+    <text x="300" y="512" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#BFD2B7" letter-spacing="2">高等教育出版社</text>
+  </g>
+</svg>

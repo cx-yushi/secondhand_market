@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="desk" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#F8F3E7"/>
+      <stop offset="1" stop-color="#E4DCCB"/>
+    </radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6C944"/>
+      <stop offset="1" stop-color="#E8B01A"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#2A2110" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#desk)"/>
+  <g transform="rotate(2 300 300)" filter="url(#shadow)">
+    <rect x="110" y="45" width="380" height="510" rx="12" fill="url(#cover)"/>
+    <rect x="110" y="45" width="380" height="150" rx="12" fill="#1E5AA8"/>
+    <text x="300" y="105" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#FFFFFF">NEW CONCEPT</text>
+    <text x="300" y="150" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="2" fill="#FFFFFF">ENGLISH</text>
+    <circle cx="230" cy="315" r="54" fill="#E9772D"/>
+    <circle cx="365" cy="330" r="72" fill="#E9772D"/>
+    <circle cx="365" cy="330" r="44" fill="#F7D35F" fill-opacity="0.28"/>
+    <text x="300" y="455" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="42" font-weight="700" fill="#153A6B">新概念英语</text>
+    <text x="300" y="510" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#153A6B">1</text>
+    <text x="300" y="540" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12" fill="#6B5A1A">外语教学与研究出版社</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E5F3E9"/>
+      <stop offset="1" stop-color="#C6E2D0"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#2E5C43" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="460" cy="150" r="120" fill="#FFFFFF" fill-opacity="0.24"/>
+  <circle cx="150" cy="450" r="100" fill="#8CC9A5" fill-opacity="0.24"/>
+  <g filter="url(#shadow)">
+    <rect x="142" y="282" width="78" height="144" rx="34" fill="#3C7A5A"/>
+    <rect x="380" y="282" width="78" height="144" rx="34" fill="#3C7A5A"/>
+    <rect x="206" y="332" width="188" height="44" rx="22" fill="#3C7A5A"/>
+    <rect x="162" y="304" width="38" height="100" rx="19" fill="#6EA98A" fill-opacity="0.6"/>
+    <rect x="400" y="304" width="38" height="100" rx="19" fill="#6EA98A" fill-opacity="0.6"/>
+  </g>
+  <text x="300" y="536" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="600" letter-spacing="4" fill="#3C6D53">运动设备</text>
+</svg>
