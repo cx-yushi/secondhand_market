@@ -26,6 +26,7 @@ import {
   SUPABASE_CONFIG_ERROR,
   supabase,
 } from "@/lib/supabase";
+import { fetchUnread, markConversationRead } from "@/lib/unread";
 
 const CONVERSATION_SELECT = `id, product_id, buyer_id, seller_id, created_at,
   product:Items!conversations_product_id_fkey(id, title, images, price_cents),
@@ -38,6 +39,9 @@ export default function MessagesPage() {
   const [conversations, setConversations] = useState<ConversationRow[]>([]);
   const [lastMessages, setLastMessages] = useState<
     Record<number, ChatMessageRow>
+  >({});
+  const [unreadByConversation, setUnreadByConversation] = useState<
+    Record<number, number>
   >({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -121,6 +125,9 @@ export default function MessagesPage() {
         ),
       ),
     );
+
+    const summary = await fetchUnread(user.id);
+    setUnreadByConversation(summary.byConversation);
     setLoading(false);
   }, [user]);
 
@@ -128,20 +135,33 @@ export default function MessagesPage() {
     if (!authLoading) void loadConversations();
   }, [authLoading, loadConversations]);
 
-  const openConversation = useCallback(async (id: number) => {
-    setActiveId(id);
-    setMessages([]);
-    setDraft("");
-    setChatLoading(true);
+  const openConversation = useCallback(
+    async (id: number) => {
+      setActiveId(id);
+      setMessages([]);
+      setDraft("");
+      setChatLoading(true);
 
-    try {
-      setMessages(await fetchMessages(id));
-    } catch (loadError) {
-      setToast(loadError instanceof Error ? loadError.message : "加载消息失败");
-    } finally {
-      setChatLoading(false);
-    }
-  }, []);
+      try {
+        setMessages(await fetchMessages(id));
+        if (user) {
+          await markConversationRead(id, user.id);
+          setUnreadByConversation((prev) => {
+            const next = { ...prev };
+            delete next[id];
+            return next;
+          });
+        }
+      } catch (loadError) {
+        setToast(
+          loadError instanceof Error ? loadError.message : "加载消息失败",
+        );
+      } finally {
+        setChatLoading(false);
+      }
+    },
+    [user],
+  );
 
   async function refreshChat() {
     if (!activeId) return;
@@ -396,8 +416,15 @@ export default function MessagesPage() {
                   onClick={() => void openConversation(conversation.id)}
                   className="flex w-full items-center gap-3 py-3.5 pr-4 text-left"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#EAF7E6] text-[18px] font-semibold text-[#2F6B34]">
-                    {(other?.nickname ?? "同").slice(0, 1)}
+                  <span className="relative shrink-0">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF7E6] text-[18px] font-semibold text-[#2F6B34]">
+                      {(other?.nickname ?? "同").slice(0, 1)}
+                    </span>
+                    {(unreadByConversation[conversation.id] ?? 0) > 0 ? (
+                      <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[11px] font-semibold leading-none text-white">
+                        {unreadByConversation[conversation.id]}
+                      </span>
+                    ) : null}
                   </span>
 
                   <span className="min-w-0 flex-1">

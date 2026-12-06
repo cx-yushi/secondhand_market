@@ -1,7 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, MessageCircle, Plus, UserRound } from "lucide-react";
+
+import { useAuth } from "@/lib/auth";
+import { fetchUnread } from "@/lib/unread";
 
 type NavKey = "home" | "publish" | "messages" | "me";
 
@@ -10,6 +15,27 @@ type BottomNavProps = {
 };
 
 export default function BottomNav({ active }: BottomNavProps) {
+  const { user } = useAuth();
+  const pathname = usePathname();
+  const [unread, setUnread] = useState(0);
+
+  useEffect(() => {
+    if (!user) {
+      setUnread(0);
+      return;
+    }
+
+    let activeRequest = true;
+
+    fetchUnread(user.id).then((summary) => {
+      if (activeRequest) setUnread(summary.total);
+    });
+
+    return () => {
+      activeRequest = false;
+    };
+  }, [user, pathname]);
+
   return (
     <nav className="fixed bottom-0 left-1/2 z-40 w-full max-w-[430px] -translate-x-1/2 border-t border-black/[0.06] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <div className="grid h-[62px] grid-cols-4">
@@ -70,12 +96,17 @@ export default function BottomNav({ active }: BottomNavProps) {
             active === "messages" ? "text-brand" : "text-[#1F2937]"
           }`}
         >
-          <span className="flex h-6 items-center justify-center">
+          <span className="relative flex h-6 items-center justify-center">
             <MessageCircle
               size={22}
               strokeWidth={active === "messages" ? 2.2 : 2}
               aria-hidden="true"
             />
+            {unread > 0 ? (
+              <span className="absolute -right-2.5 -top-1 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[10px] font-semibold leading-none text-white">
+                {unread}
+              </span>
+            ) : null}
           </span>
           <span
             className={`text-[10px] ${
