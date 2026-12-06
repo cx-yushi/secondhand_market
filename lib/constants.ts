@@ -11,8 +11,6 @@ export type Category =
 
 export const BUILDINGS = ["5号楼", "6号楼", "12号楼"];
 
-export const VIEWED_ITEMS_KEY = "viewed-items";
-
 export const CATEGORIES: Category[] = [
   "教材书",
   "数码",

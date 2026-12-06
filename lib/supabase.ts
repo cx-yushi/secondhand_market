@@ -40,4 +40,6 @@ export const CONVERSATIONS_TABLE = "conversations";
 export const MESSAGES_TABLE = "messages";
 export const FAVORITES_TABLE = "favorites";
 export const ORDERS_TABLE = "orders";
+export const ITEM_VIEWS_TABLE = "item_views";
+export const CONVERSATION_READS_TABLE = "conversation_reads";
 export const AVATARS_BUCKET = "avatars";

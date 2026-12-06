@@ -26,9 +26,9 @@ import {
   type ChatMessageRow,
 } from "@/lib/chat";
 import FallbackImage from "@/components/ui/FallbackImage";
-import { VIEWED_ITEMS_KEY } from "@/lib/constants";
 import {
   FAVORITES_TABLE,
+  ITEM_VIEWS_TABLE,
   ORDERS_TABLE,
   SUPABASE_CONFIG_ERROR,
   supabase,
@@ -156,25 +156,25 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
     }
   }
 
-  // 记录浏览历史（本地，最多 20 条），供「我的 → 历史浏览」使用
+  // 记录浏览历史（上云），供「我的 → 历史浏览」使用
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(VIEWED_ITEMS_KEY);
-      const parsed: unknown = raw ? JSON.parse(raw) : [];
-      const ids = Array.isArray(parsed)
-        ? parsed.filter((value): value is number => typeof value === "number")
-        : [];
+    const client = supabase;
+    if (!client || !user) return;
 
-      const next = [
-        product.id,
-        ...ids.filter((id) => id !== product.id),
-      ].slice(0, 20);
-
-      window.localStorage.setItem(VIEWED_ITEMS_KEY, JSON.stringify(next));
-    } catch {
-      // 浏览器禁用 localStorage 时忽略即可
-    }
-  }, [product.id]);
+    client
+      .from(ITEM_VIEWS_TABLE)
+      .upsert(
+        {
+          user_id: user.id,
+          item_id: product.id,
+          viewed_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id,item_id" },
+      )
+      .then(() => {
+        // 浏览记录失败不影响页面
+      });
+  }, [user, product.id]);
 
   useEffect(() => {
     const client = supabase;
