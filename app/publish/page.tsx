@@ -8,7 +8,7 @@ import {
   type FormEvent,
 } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronRight, ImagePlus, Plus, X } from "lucide-react";
+import { ChevronRight, Plus, X } from "lucide-react";
 
 import BottomNav from "@/components/layout/BottomNav";
 import { useAuth } from "@/lib/auth";
@@ -357,17 +357,10 @@ export default function PublishPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex h-[168px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#CBD4C8] bg-[#F8FBF4]"
+                aria-label="添加实拍图"
+                className="flex h-[132px] w-full items-center justify-center rounded-xl border border-dashed border-[#CBD4C8] bg-[#F8FBF4] text-[#9AA39A]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#4CAF50] shadow-[0_2px_8px_rgba(76,175,80,0.16)]">
-                  <ImagePlus size={22} strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <span className="mt-3 text-[14px] font-medium text-[#3F4653]">
-                  添加实拍图
-                </span>
-                <span className="mt-1 text-[12px] text-[#A6AEA6]">
-                  至少一张，第一张作封面
-                </span>
+                <Plus size={30} strokeWidth={1.6} aria-hidden="true" />
               </button>
             ) : (
               <div className="grid grid-cols-3 gap-2">
