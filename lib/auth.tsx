@@ -158,11 +158,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [loadProfile]);
 
-  // 已登录但没有昵称 → 去建档
+  // 首页、商品详情允许未建档浏览（分享链接给同学时先能看到内容）；
+  // 只有需要身份的操作页面才强制去建档，并带上返回地址。
   useEffect(() => {
     if (loading || !user) return;
-    if (!profile && pathname !== "/onboarding") {
-      router.replace("/onboarding");
+    if (profile || pathname === "/onboarding") return;
+
+    const gated =
+      pathname === "/publish" ||
+      pathname === "/messages" ||
+      pathname === "/me" ||
+      pathname.startsWith("/me/");
+
+    if (gated) {
+      router.replace(`/onboarding?next=${encodeURIComponent(pathname)}`);
     }
   }, [loading, user, profile, pathname, router]);
 

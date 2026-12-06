@@ -65,7 +65,7 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
   const [cardOpen, setCardOpen] = useState(true);
   const [favorited, setFavorited] = useState(false);
   const [purchaseOpen, setPurchaseOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const [purchasing, setPurchasing] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatMessages, setChatMessages] = useState<ChatMessageRow[]>([]);
@@ -91,7 +91,16 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
     if (el) el.scrollTop = el.scrollHeight;
   }, [chatMessages.length, chatOpen]);
 
+  function ensureProfile() {
+    if (profile) return true;
+    router.push(
+      `/onboarding?next=${encodeURIComponent(window.location.pathname)}`,
+    );
+    return false;
+  }
+
   async function openChat() {
+    if (!ensureProfile()) return;
     if (!user) {
       setToast("登录还没完成，请刷新页面重试");
       return;
@@ -207,6 +216,8 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
   }
 
   async function toggleFavorite() {
+    if (!ensureProfile()) return;
+
     const client = supabase;
     if (!client) {
       setToast(SUPABASE_CONFIG_ERROR);
@@ -237,6 +248,8 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
   }
 
   async function confirmPurchase() {
+    if (!ensureProfile()) return;
+
     const client = supabase;
     if (!client) {
       setToast(SUPABASE_CONFIG_ERROR);
@@ -502,7 +515,9 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
           </button>
           <button
             type="button"
-            onClick={() => setPurchaseOpen(true)}
+            onClick={() => {
+              if (ensureProfile()) setPurchaseOpen(true);
+            }}
             disabled={sold}
             className={`flex h-11 flex-1 items-center justify-center rounded-full text-[14px] font-medium disabled:opacity-100 ${
               sold

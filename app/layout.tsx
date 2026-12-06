@@ -4,7 +4,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "丽院小集市",
-  description: "校园二手交易平台",
+  description: "丽院校园二手交易：按宿舍楼找闲置，当面验货，宿舍楼下自提",
+  applicationName: "丽院小集市",
+  openGraph: {
+    title: "丽院小集市",
+    description: "丽院校园二手交易：按宿舍楼找闲置，当面验货，宿舍楼下自提",
+    type: "website",
+    locale: "zh_CN",
+  },
 };
 
 export const viewport: Viewport = {

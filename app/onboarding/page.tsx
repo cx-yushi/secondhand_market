@@ -15,8 +15,15 @@ export default function OnboardingPage() {
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
 
+  function nextPath() {
+    if (typeof window === "undefined") return "/";
+    const next = new URLSearchParams(window.location.search).get("next");
+    return next && next.startsWith("/") ? next : "/";
+  }
+
   useEffect(() => {
-    if (!loading && profile) router.replace("/");
+    if (!loading && profile) router.replace(nextPath());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, profile, router]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -61,7 +68,7 @@ export default function OnboardingPage() {
     }
 
     await refreshProfile();
-    router.replace("/");
+    router.replace(nextPath());
   }
 
   return (
