@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import BottomNav from "@/components/layout/BottomNav";
+import FallbackImage from "@/components/ui/FallbackImage";
 import { useAuth } from "@/lib/auth";
 import {
   fetchMessages,
@@ -229,11 +230,8 @@ export default function MessagesPage() {
             href={`/item/${activeConversation.product.id}`}
             className="mx-4 mt-3 flex shrink-0 items-center gap-3 rounded-2xl bg-[#F7F8F5] p-2.5"
           >
-            <img
-              src={
-                activeConversation.product.images?.[0] ??
-                "/images/item-digital.svg"
-              }
+            <FallbackImage
+              src={activeConversation.product.images?.[0]}
               alt={activeConversation.product.title}
               className="h-11 w-11 shrink-0 rounded-lg object-cover"
             />
@@ -414,14 +412,10 @@ export default function MessagesPage() {
                     </span>
                   </span>
 
-                  <img
-                    src={
-                      conversation.product?.images?.[0] ??
-                      "/images/item-digital.svg"
-                    }
+                  <FallbackImage
+                    src={conversation.product?.images?.[0]}
                     alt={conversation.product?.title ?? "商品"}
                     loading="lazy"
-                    decoding="async"
                     className="h-[46px] w-[46px] shrink-0 rounded-lg object-cover"
                   />
                 </button>

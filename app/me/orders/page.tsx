@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 import PageHeader from "@/components/layout/PageHeader";
+import FallbackImage from "@/components/ui/FallbackImage";
 import { useAuth } from "@/lib/auth";
 import { ORDERS_TABLE, SUPABASE_CONFIG_ERROR, supabase } from "@/lib/supabase";
 
@@ -42,6 +43,7 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [confirmingId, setConfirmingId] = useState<number | null>(null);
 
   const loadOrders = useCallback(async () => {
     if (!user) return;
@@ -79,6 +81,35 @@ export default function OrdersPage() {
   useEffect(() => {
     if (!authLoading) void loadOrders();
   }, [authLoading, loadOrders]);
+
+  async function confirmOrder(order: OrderRow) {
+    const client = supabase;
+    if (!client || confirmingId) return;
+
+    setConfirmingId(order.id);
+
+    const { data: updated, error: updateError } = await client
+      .from(ORDERS_TABLE)
+      .update({ status: "done" })
+      .eq("id", order.id)
+      .select("id");
+
+    if (updateError || !updated || updated.length === 0) {
+      setError(
+        updateError
+          ? `确认收货失败：${updateError.message}`
+          : "确认收货失败：没有权限更新这条订单",
+      );
+    } else {
+      setOrders((prev) =>
+        prev.map((row) =>
+          row.id === order.id ? { ...row, status: "done" } : row,
+        ),
+      );
+    }
+
+    setConfirmingId(null);
+  }
 
   // 从「我的」页统计卡跳进来时带 ?tab=bought / ?tab=sold
   useEffect(() => {
@@ -133,8 +164,8 @@ export default function OrdersPage() {
                   href={`/item/${order.item_id}`}
                   className="flex items-center gap-3"
                 >
-                  <img
-                    src={order.item?.images?.[0] ?? "/images/item-digital.svg"}
+                  <FallbackImage
+                    src={order.item?.images?.[0]}
                     alt={order.item?.title ?? "商品"}
                     className="h-14 w-14 shrink-0 rounded-xl object-cover"
                   />
@@ -169,6 +200,24 @@ export default function OrdersPage() {
                     </span>
                   </div>
                 </Link>
+
+                {tab === "bought" &&
+                order.item?.status === "sold" &&
+                order.status !== "done" ? (
+                  <div className="mt-2 flex items-center justify-between border-t border-[#F0F2EE] pt-2">
+                    <span className="text-[11px] text-[#A6AEA6]">
+                      卖家已标记售出，收到货后请确认
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void confirmOrder(order)}
+                      disabled={confirmingId === order.id}
+                      className="h-8 rounded-full bg-[#3DCF7E] px-3.5 text-[13px] font-medium text-white disabled:opacity-60"
+                    >
+                      {confirmingId === order.id ? "提交中…" : "确认收货"}
+                    </button>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>

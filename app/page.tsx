@@ -11,6 +11,7 @@ import {
 import { ChevronDown, MapPin, Search, SearchX } from "lucide-react";
 
 import BottomNav from "@/components/layout/BottomNav";
+import FallbackImage from "@/components/ui/FallbackImage";
 import { BUILDINGS, CATEGORIES, type Category } from "@/lib/constants";
 import { ITEMS_TABLE, SUPABASE_CONFIG_ERROR, supabase } from "@/lib/supabase";
 
@@ -24,8 +25,6 @@ type ItemRow = {
   supports_inspection: boolean | null;
   created_at: string;
 };
-
-const FALLBACK_IMAGE = "/images/item-digital.svg";
 
 function formatPrice(priceCents: number) {
   const yuan = priceCents / 100;
@@ -323,11 +322,10 @@ export default function HomePage() {
                 href={`/item/${product.id}`}
                 className="block min-w-0 overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(31,41,55,0.04)] ring-1 ring-black/[0.03]"
               >
-                <img
-                  src={product.images?.[0] ?? FALLBACK_IMAGE}
+                <FallbackImage
+                  src={product.images?.[0]}
                   alt={product.title}
                   loading="lazy"
-                  decoding="async"
                   className="aspect-square w-full object-cover"
                 />
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import PageHeader from "@/components/layout/PageHeader";
+import FallbackImage from "@/components/ui/FallbackImage";
 import { VIEWED_ITEMS_KEY } from "@/lib/constants";
 import { ITEMS_TABLE, supabase } from "@/lib/supabase";
 
@@ -92,8 +93,8 @@ export default function HistoryPage() {
                   href={`/item/${item.id}`}
                   className="flex items-center gap-3 p-3"
                 >
-                  <img
-                    src={item.images?.[0] ?? "/images/item-digital.svg"}
+                  <FallbackImage
+                    src={item.images?.[0]}
                     alt={item.title}
                     className="h-16 w-16 shrink-0 rounded-xl object-cover"
                   />

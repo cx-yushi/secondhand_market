@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import PageHeader from "@/components/layout/PageHeader";
+import FallbackImage from "@/components/ui/FallbackImage";
 import { useAuth } from "@/lib/auth";
 import { ITEMS_TABLE, SUPABASE_CONFIG_ERROR, supabase } from "@/lib/supabase";
 
@@ -137,8 +138,8 @@ export default function MyPostsPage() {
                 className="rounded-2xl bg-white p-3 shadow-[0_2px_10px_rgba(31,41,55,0.04)]"
               >
                 <Link href={`/item/${item.id}`} className="flex gap-3">
-                  <img
-                    src={item.images?.[0] ?? "/images/item-digital.svg"}
+                  <FallbackImage
+                    src={item.images?.[0]}
                     alt={item.title}
                     className="h-[76px] w-[76px] shrink-0 rounded-xl object-cover"
                   />

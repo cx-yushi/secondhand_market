@@ -25,6 +25,7 @@ import {
   sendMessage,
   type ChatMessageRow,
 } from "@/lib/chat";
+import FallbackImage from "@/components/ui/FallbackImage";
 import { VIEWED_ITEMS_KEY } from "@/lib/constants";
 import {
   FAVORITES_TABLE,
@@ -366,7 +367,7 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
               }`}
               aria-label={cardOpen ? "关闭商品详情" : "查看商品详情"}
             >
-              <img
+              <FallbackImage
                 src={src}
                 alt={`${product.title} 图片 ${index + 1}`}
                 className={`w-full ${
@@ -545,7 +546,7 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
             </div>
 
             <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#F7F8F5] p-3">
-              <img
+              <FallbackImage
                 src={images[0]}
                 alt={product.title}
                 className="h-14 w-14 shrink-0 rounded-lg object-cover"
@@ -625,7 +626,7 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
           </header>
 
           <div className="mx-4 mt-3 flex shrink-0 items-center gap-3 rounded-2xl bg-[#F7F8F5] p-2.5">
-            <img
+            <FallbackImage
               src={images[0]}
               alt={product.title}
               className="h-11 w-11 shrink-0 rounded-lg object-cover"
