@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Home, MessageCircle, Plus, UserRound } from "lucide-react";
 
 import { useAuth } from "@/lib/auth";
-import { fetchUnread } from "@/lib/unread";
+import { fetchUnread, UNREAD_CHANGED_EVENT } from "@/lib/unread";
 
 type NavKey = "home" | "publish" | "messages" | "me";
 
@@ -27,12 +27,18 @@ export default function BottomNav({ active }: BottomNavProps) {
 
     let activeRequest = true;
 
-    fetchUnread(user.id).then((summary) => {
-      if (activeRequest) setUnread(summary.total);
-    });
+    function refresh() {
+      fetchUnread(user!.id).then((summary) => {
+        if (activeRequest) setUnread(summary.total);
+      });
+    }
+
+    refresh();
+    window.addEventListener(UNREAD_CHANGED_EVENT, refresh);
 
     return () => {
       activeRequest = false;
+      window.removeEventListener(UNREAD_CHANGED_EVENT, refresh);
     };
   }, [user, pathname]);
 

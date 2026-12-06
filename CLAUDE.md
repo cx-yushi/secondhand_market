@@ -34,9 +34,9 @@
 | 模块 | MVP 做法 |
 | --- | --- |
 | 首页 `/` | 双列 Grid 商品列表，最多拉取 20 条（仅在售）；按宿舍楼栋筛选，楼栋下拉为浮层、点击页面其他区域关闭 |
-| 发布 `/publish` | 卡片式表单：实拍图（提示与错误显示在上传区上方）、加粗大号价格、标题、描述、商品类型、楼栋、交易方式、验货开关；错误提示就近显示在对应字段下；真实上传 + 入库 |
+| 发布 `/publish` | 卡片式表单：实拍图、加粗大号价格、标题、描述、商品类型、楼栋、交易方式、验货开关；校验失败用红色占位/提示就地替换原文字；真实上传 + 入库；带 `?edit=<id>` 时进入编辑模式（预填、保留旧图、update 后跳详情） |
 | 详情 `/item/[id]` | 服务端按 id 查 `Items`（`force-dynamic`）；返回按钮回到来源页（收藏/历史/首页）；1–3 张图横滑、价格、验货标签、卖家信息、可关闭信息卡、已售出禁用购买；底部收藏/立即购买（面板不含数量）/私信卖家 |
-| 消息 `/messages` | **单页**会话列表 + 聊天记录 + 发送 + 手动刷新；无 Realtime；已接 `conversations` / `messages` 表，暂无未读红点（MVP 非目标） |
+| 消息 `/messages` | **单页**会话列表 + 聊天记录 + 发送 + 手动刷新；无 Realtime；未读数按 `conversation_reads.last_read_at` 计算，列表与底部导航都显示红点，进入会话即清零 |
 | 我的 `/me` | 真实档案（昵称/头像/认证/统计）；统计卡「我发布的 / 在售中 / 已售出 / 我买到的」各自跳独立页面（带 `?tab` 的页面不显示页签切换）；交易记录里商品被卖家标记已售后，买家可「确认收货」把订单置为 `done`；菜单：我的收藏、历史浏览、交易记录、认证信息、个人资料（保存后变「已保存」且禁用）、帮助（FAQ 直接展开）、设置 |
 | 建档 `/onboarding` | 匿名登录后填写昵称，可选头像 |
 
@@ -195,6 +195,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 | `lib/auth.tsx` | 匿名登录 + 档案上下文（`useAuth`），无档案自动跳 `/onboarding` | 已实现 |
 | `lib/chat.ts` | 会话查/建、消息读取与发送、时间格式化 | 已实现 |
 | `components/ui/FallbackImage.tsx` | 图片加载失败自动回落占位图 | 列表/详情/消息都用它渲染商品图 |
+| `lib/unread.ts` | 未读计算（`conversation_reads`）与已读标记 | `markConversationRead` 会广播 `unread:changed` 事件刷新导航红点 |
 | `app/onboarding/page.tsx` | 昵称建档页 | 已实现 |
 | `lib/constants.ts` | `BUILDINGS` / `CATEGORIES` | 已实现 |
 | `supabase/migrations/` | 数据库迁移（`Items` 表 + `item_images` 桶） | 已有一条迁移；只增不改 |

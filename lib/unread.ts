@@ -63,6 +63,8 @@ export async function fetchUnread(userId: string): Promise<UnreadSummary> {
   return { total, byConversation };
 }
 
+export const UNREAD_CHANGED_EVENT = "unread:changed";
+
 export async function markConversationRead(
   conversationId: number,
   userId: string,
@@ -78,4 +80,8 @@ export async function markConversationRead(
     },
     { onConflict: "conversation_id,user_id" },
   );
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(UNREAD_CHANGED_EVENT));
+  }
 }
