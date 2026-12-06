@@ -68,11 +68,27 @@ docs/           开发计划与每日开发日志
 public/images/  SVG 占位图
 ```
 
-## 部署（Vercel）
+## 部署
+
+### 方案 A：Zeabur（国内访问更稳，推荐）
+
+1. 打开 zeabur.com，用 GitHub 登录
+2. **Create Project** → 选区域（香港 / 东京）
+3. **Add Service → Git → 选择本仓库**
+4. Zeabur 会自动识别 Next.js；如未识别，构建命令填 `npm run build`，启动命令填 `npm start`
+5. 在服务的 **Environment Variables** 里添加：
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+6. **Networking → Generate Domain**，拿到 `https://xxx.zeabur.app`
+7. 用手机流量打开验证能否访问
+
+### 方案 B：Vercel
 
 1. 导入 GitHub 仓库
-2. 配置环境变量 `NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`
-3. Deploy，用手机打开生成的 HTTPS 链接
+2. 配置上面两个环境变量
+3. Deploy
+
+> `*.vercel.app` 在国内存在 DNS 污染，分享给同学前建议绑定自定义域名；Zeabur 默认域名通常可直接访问，但仍建议实测。
 
 ## 已知限制
 

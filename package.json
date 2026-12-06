@@ -25,5 +25,8 @@
     "eslint-config-next": "^16.4.6",
     "tailwindcss": "latest",
     "typescript": "latest"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
