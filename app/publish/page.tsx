@@ -341,15 +341,15 @@ export default function PublishPage() {
                 setTitleError("");
               }}
               maxLength={40}
-              placeholder="写个吸引人的标题吧"
+              placeholder={titleError ? "给闲置写个标题吧" : "写个吸引人的标题吧"}
               aria-label="标题"
-              className="w-full bg-transparent text-[16px] text-[#1F2937] outline-none placeholder:text-[#A3AAA3]"
+              aria-invalid={Boolean(titleError)}
+              className={`w-full bg-transparent text-[16px] text-[#1F2937] outline-none ${
+                titleError
+                  ? "placeholder:text-[#FF3B30]"
+                  : "placeholder:text-[#A3AAA3]"
+              }`}
             />
-            {titleError ? (
-              <p className="mt-1.5 text-[12px] text-[#FF3B30]" role="alert">
-                {titleError}
-              </p>
-            ) : null}
           </div>
 
           <div className="py-3.5">
