@@ -15,7 +15,7 @@ import {
 
 import BottomNav from "@/components/layout/BottomNav";
 import { useAuth } from "@/lib/auth";
-import { CONVERSATIONS_TABLE, ITEMS_TABLE, supabase } from "@/lib/supabase";
+import { ITEMS_TABLE, ORDERS_TABLE, supabase } from "@/lib/supabase";
 
 const MENU = [
   { label: "我的收藏", href: "/me/favorites", icon: Heart },
@@ -36,7 +36,7 @@ type Counts = {
 export default function MePage() {
   const { user, profile, loading } = useAuth();
   const [counts, setCounts] = useState<Counts | null>(null);
-  const [receivedChats, setReceivedChats] = useState(0);
+  const [boughtCount, setBoughtCount] = useState(0);
 
   useEffect(() => {
     if (!user) return;
@@ -47,15 +47,15 @@ export default function MePage() {
     let active = true;
 
     async function loadCounts(userId: string) {
-      const [itemsResult, chatsResult] = await Promise.all([
+      const [itemsResult, ordersResult] = await Promise.all([
         client!
           .from(ITEMS_TABLE)
           .select("id, status")
           .eq("seller_id", userId),
         client!
-          .from(CONVERSATIONS_TABLE)
+          .from(ORDERS_TABLE)
           .select("id", { count: "exact", head: true })
-          .eq("seller_id", userId),
+          .eq("buyer_id", userId),
       ]);
 
       if (!active) return;
@@ -71,7 +71,7 @@ export default function MePage() {
           .length,
         sold: rows.filter((row) => row.status === "sold").length,
       });
-      setReceivedChats(chatsResult.count ?? 0);
+      setBoughtCount(ordersResult.count ?? 0);
     }
 
     void loadCounts(user.id);
@@ -89,7 +89,7 @@ export default function MePage() {
       href: "/me/posts?tab=on_sale",
     },
     { label: "已售出", value: counts?.sold ?? 0, href: "/me/posts?tab=sold" },
-    { label: "收到私信", value: receivedChats, href: "/messages" },
+    { label: "我买到的", value: boughtCount, href: "/me/orders?tab=bought" },
   ];
 
   return (

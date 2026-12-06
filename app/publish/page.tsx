@@ -321,16 +321,16 @@ export default function PublishPage() {
                   setPriceError("");
                 }}
                 inputMode="decimal"
-                placeholder="输入价格"
+                placeholder={priceError ? "请输入正确的价格" : "输入价格"}
                 aria-label="价格"
-                className="min-w-0 flex-1 bg-transparent text-[22px] font-bold tracking-tight text-[#17251A] outline-none placeholder:text-[17px] placeholder:font-normal placeholder:text-[#A3AAA3]"
+                aria-invalid={Boolean(priceError)}
+                className={`min-w-0 flex-1 bg-transparent text-[22px] font-bold tracking-tight text-[#17251A] outline-none placeholder:text-[17px] placeholder:font-normal ${
+                  priceError
+                    ? "placeholder:text-[#FF3B30]"
+                    : "placeholder:text-[#A3AAA3]"
+                }`}
               />
             </div>
-            {priceError ? (
-              <p className="mt-1.5 text-[12px] text-[#FF3B30]" role="alert">
-                {priceError}
-              </p>
-            ) : null}
           </div>
 
           <div className="border-b border-[#F0F2EE] py-3.5">

@@ -16,12 +16,13 @@ type MyItem = {
   created_at: string;
 };
 
-type Tab = "on_sale" | "sold";
+type Tab = "all" | "on_sale" | "sold";
 
-const TABS: { key: Tab; label: string }[] = [
-  { key: "on_sale", label: "在售" },
-  { key: "sold", label: "已售" },
-];
+const TITLES: Record<Tab, string> = {
+  all: "我发布的闲置",
+  on_sale: "在售中",
+  sold: "已售出",
+};
 
 function formatDate(iso: string) {
   const date = new Date(iso);
@@ -33,7 +34,7 @@ export default function MyPostsPage() {
   const [items, setItems] = useState<MyItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<Tab>("on_sale");
+  const [tab, setTab] = useState<Tab>("all");
   const [updatingId, setUpdatingId] = useState<number | null>(null);
 
   const loadItems = useCallback(async () => {
@@ -68,7 +69,7 @@ export default function MyPostsPage() {
     if (!authLoading) void loadItems();
   }, [authLoading, loadItems]);
 
-  // 从「我的」页统计卡跳进来时带 ?tab=sold 之类，直接定位到对应页签
+  // 从「我的」页统计卡跳进来时带 ?tab=sold 之类，页面只展示对应状态，不再提供页签切换
   useEffect(() => {
     const tabParam = new URLSearchParams(window.location.search).get("tab");
     if (tabParam === "sold" || tabParam === "on_sale") {
@@ -76,20 +77,10 @@ export default function MyPostsPage() {
     }
   }, []);
 
-  const list = useMemo(
-    () =>
-      items.filter((item) => (item.status ?? "on_sale") === tab),
-    [items, tab],
-  );
-
-  const counts = useMemo(
-    () => ({
-      on_sale: items.filter((item) => (item.status ?? "on_sale") === "on_sale")
-        .length,
-      sold: items.filter((item) => item.status === "sold").length,
-    }),
-    [items],
-  );
+  const list = useMemo(() => {
+    if (tab === "all") return items;
+    return items.filter((item) => (item.status ?? "on_sale") === tab);
+  }, [items, tab]);
 
   async function toggleStatus(item: MyItem) {
     const client = supabase;
@@ -122,27 +113,9 @@ export default function MyPostsPage() {
 
   return (
     <main className="min-h-dvh bg-[#F4F5F1] pb-10">
-      <PageHeader title="我发布的闲置" />
+      <PageHeader title={TITLES[tab]} />
 
       <div className="px-4 pt-4">
-        <div className="flex gap-2">
-          {TABS.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setTab(item.key)}
-              aria-pressed={tab === item.key}
-              className={`h-9 rounded-full px-4 text-[14px] transition-colors ${
-                tab === item.key
-                  ? "bg-[#3DCF7E] font-semibold text-white"
-                  : "bg-white text-[#5B6573]"
-              }`}
-            >
-              {item.label} {counts[item.key]}
-            </button>
-          ))}
-        </div>
-
         {error ? (
           <p className="mt-6 text-center text-[13px] leading-5 text-[#C2554A]">
             {error}
@@ -222,7 +195,11 @@ export default function MyPostsPage() {
         ) : (
           <div className="mt-24 text-center">
             <p className="text-[14px] font-medium text-[#7B857B]">
-              {tab === "on_sale" ? "还没有在售的闲置" : "还没有已售的闲置"}
+              {tab === "sold"
+                ? "还没有已售的闲置"
+                : tab === "on_sale"
+                  ? "还没有在售的闲置"
+                  : "还没有发布过闲置"}
             </p>
             <Link
               href="/publish"

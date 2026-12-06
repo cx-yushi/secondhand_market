@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -56,6 +56,7 @@ type ItemDetailViewProps = {
 const FALLBACK_IMAGE = "/images/item-digital.svg";
 
 export default function ItemDetailView({ product }: ItemDetailViewProps) {
+  const router = useRouter();
   const images =
     product.images.length > 0 ? product.images.slice(0, 3) : [FALLBACK_IMAGE];
   const sold = product.status === "sold";
@@ -195,6 +196,15 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
     };
   }, [user, product.id]);
 
+  function goBack() {
+    // 从收藏/历史/首页进来都回到原来的页面；直接打开时回首页
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/");
+    }
+  }
+
   async function toggleFavorite() {
     const client = supabase;
     if (!client) {
@@ -318,13 +328,14 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
       }`}
     >
       <header className="flex h-[52px] items-center justify-between bg-[linear-gradient(180deg,#D9F5A6_0%,#FFFFFF_100%)] px-4">
-        <Link
-          href="/"
-          aria-label="返回首页"
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label="返回上一页"
           className="flex h-9 w-9 items-center justify-center rounded-full text-[#1F2937]"
         >
           <ChevronLeft size={24} strokeWidth={2} aria-hidden="true" />
-        </Link>
+        </button>
         <h1 className="text-[18px] font-semibold text-[#1F2937]">
           商品详情
         </h1>

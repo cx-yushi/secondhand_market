@@ -13,7 +13,12 @@ type OrderRow = {
   price_cents: number;
   status: string;
   created_at: string;
-  item: { id: number; title: string; images: string[] | null } | null;
+  item: {
+    id: number;
+    title: string;
+    images: string[] | null;
+    status: string | null;
+  } | null;
   buyer: { id: string; nickname: string } | null;
   seller: { id: string; nickname: string } | null;
 };
@@ -33,6 +38,7 @@ function formatDate(iso: string) {
 export default function OrdersPage() {
   const { user, loading: authLoading } = useAuth();
   const [tab, setTab] = useState<Tab>("bought");
+  const [lockedTab, setLockedTab] = useState(false);
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -54,7 +60,7 @@ export default function OrdersPage() {
       .from(ORDERS_TABLE)
       .select(
         `id, item_id, price_cents, status, created_at,
-         item:Items!orders_item_id_fkey(id, title, images),
+         item:Items!orders_item_id_fkey(id, title, images, status),
          buyer:profiles!orders_buyer_id_fkey(id, nickname),
          seller:profiles!orders_seller_id_fkey(id, nickname)`,
       )
@@ -74,28 +80,41 @@ export default function OrdersPage() {
     if (!authLoading) void loadOrders();
   }, [authLoading, loadOrders]);
 
+  // 从「我的」页统计卡跳进来时带 ?tab=bought / ?tab=sold
+  useEffect(() => {
+    const tabParam = new URLSearchParams(window.location.search).get("tab");
+    if (tabParam === "bought" || tabParam === "sold") {
+      setTab(tabParam);
+      setLockedTab(true);
+    }
+  }, []);
+
   return (
     <main className="min-h-dvh bg-[#F4F5F1] pb-10">
-      <PageHeader title="交易记录" />
+      <PageHeader
+        title={lockedTab ? (tab === "bought" ? "我买到的" : "我卖出的") : "交易记录"}
+      />
 
       <div className="px-4 pt-4">
-        <div className="flex gap-2">
-          {TABS.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setTab(item.key)}
-              aria-pressed={tab === item.key}
-              className={`h-9 rounded-full px-4 text-[14px] transition-colors ${
-                tab === item.key
-                  ? "bg-[#3DCF7E] font-semibold text-white"
-                  : "bg-white text-[#5B6573]"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        {lockedTab ? null : (
+          <div className="flex gap-2">
+            {TABS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setTab(item.key)}
+                aria-pressed={tab === item.key}
+                className={`h-9 rounded-full px-4 text-[14px] transition-colors ${
+                  tab === item.key
+                    ? "bg-[#3DCF7E] font-semibold text-white"
+                    : "bg-white text-[#5B6573]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {error ? (
           <p className="mt-8 text-center text-[13px] leading-5 text-[#C2554A]">
@@ -137,8 +156,16 @@ export default function OrdersPage() {
                         {order.price_cents / 100}
                       </span>
                     </p>
-                    <span className="mt-1 inline-flex rounded-full bg-[#FFF4E2] px-2 py-0.5 text-[11px] font-medium text-[#B07A2F]">
-                      {order.status === "done" ? "已完成" : "待自提"}
+                    <span
+                      className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                        order.status === "done" || order.item?.status === "sold"
+                          ? "bg-[#EAF7E6] text-[#2F6B34]"
+                          : "bg-[#FFF4E2] text-[#B07A2F]"
+                      }`}
+                    >
+                      {order.status === "done" || order.item?.status === "sold"
+                        ? "完成交易"
+                        : "待自提"}
                     </span>
                   </div>
                 </Link>
