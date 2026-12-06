@@ -43,12 +43,31 @@ export default function HomePage() {
   const [reloadKey, setReloadKey] = useState(0);
 
   const categoryScrollRef = useRef<HTMLDivElement | null>(null);
+  const buildingMenuRef = useRef<HTMLDivElement | null>(null);
   const dragState = useRef({
     active: false,
     startX: 0,
     startScrollLeft: 0,
     moved: false,
   });
+
+  useEffect(() => {
+    if (!buildingOpen) return;
+
+    function handleOutside(event: MouseEvent | TouchEvent) {
+      if (!buildingMenuRef.current?.contains(event.target as Node)) {
+        setBuildingOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("touchstart", handleOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+    };
+  }, [buildingOpen]);
 
   function handleCategoryPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse") return;
@@ -140,8 +159,10 @@ export default function HomePage() {
 
   return (
     <main className="relative min-h-dvh overflow-x-hidden bg-[#F4F5F1] pb-[calc(88px+env(safe-area-inset-bottom))]">
-      <header className="relative overflow-hidden bg-[linear-gradient(180deg,#D9F5A6_0%,#EDFAD2_52%,#FDFEF8_100%)] px-4 pb-2 pt-4">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-[#D9F5A6]/70 blur-2xl" />
+      <header className="relative z-20 bg-[linear-gradient(180deg,#D9F5A6_0%,#EDFAD2_52%,#FDFEF8_100%)] px-4 pb-2 pt-4">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -right-12 -top-16 h-52 w-52 rounded-full bg-[#D9F5A6]/70 blur-2xl" />
+        </div>
 
         <div className="relative z-10">
           <div className="flex items-center justify-between">
@@ -149,7 +170,7 @@ export default function HomePage() {
               丽院小集市
             </h1>
 
-            <div className="relative">
+            <div ref={buildingMenuRef} className="relative">
               <button
                 type="button"
                 onClick={() => setBuildingOpen((open) => !open)}

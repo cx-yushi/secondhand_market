@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ChevronRight,
-  ClipboardList,
   Heart,
+  History,
   IdCard,
   RefreshCw,
   Settings,
@@ -19,7 +19,7 @@ import { CONVERSATIONS_TABLE, ITEMS_TABLE, supabase } from "@/lib/supabase";
 
 const MENU = [
   { label: "我的收藏", href: "/me/favorites", icon: Heart },
-  { label: "我发布的闲置", href: "/me/posts", icon: ClipboardList },
+  { label: "历史浏览", href: "/me/history", icon: History },
   { label: "交易记录", href: "/me/orders", icon: RefreshCw },
   { label: "校园认证信息", href: "/me/verify", icon: ShieldCheck },
   { label: "个人资料", href: "/me/profile", icon: IdCard },
@@ -82,10 +82,14 @@ export default function MePage() {
   }, [user]);
 
   const stats = [
-    { label: "我发布的", value: counts?.total ?? 0 },
-    { label: "在售中", value: counts?.onSale ?? 0 },
-    { label: "已售出", value: counts?.sold ?? 0 },
-    { label: "收到私信", value: receivedChats },
+    { label: "我发布的", value: counts?.total ?? 0, href: "/me/posts" },
+    {
+      label: "在售中",
+      value: counts?.onSale ?? 0,
+      href: "/me/posts?tab=on_sale",
+    },
+    { label: "已售出", value: counts?.sold ?? 0, href: "/me/posts?tab=sold" },
+    { label: "收到私信", value: receivedChats, href: "/messages" },
   ];
 
   return (
@@ -127,15 +131,16 @@ export default function MePage() {
       <section className="px-4">
         <div className="grid grid-cols-4 rounded-2xl bg-white py-4 shadow-[0_2px_10px_rgba(31,41,55,0.04)]">
           {stats.map((stat) => (
-            <div
+            <Link
               key={stat.label}
-              className="flex flex-col items-center gap-1.5"
+              href={stat.href}
+              className="flex flex-col items-center gap-1.5 rounded-xl py-1 active:bg-[#F7F9F5]"
             >
               <span className="text-[26px] font-bold leading-none text-[#17251A]">
                 {stat.value}
               </span>
               <span className="text-[12px] text-[#8A928A]">{stat.label}</span>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 import PageHeader from "@/components/layout/PageHeader";
 import { FAQ } from "@/lib/mock-profile";
 
 export default function HelpPage() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [toast, setToast] = useState("");
 
   useEffect(() => {
@@ -23,41 +22,24 @@ export default function HelpPage() {
       <div className="px-4 pt-4">
         <p className="px-1 text-[13px] text-[#8A928A]">常见问题</p>
 
-        <section className="mt-2 overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(31,41,55,0.04)]">
-          {FAQ.map((item, index) => {
-            const open = openIndex === index;
-
-            return (
-              <div
-                key={item.question}
-                className={index < FAQ.length - 1 ? "border-b border-[#F0F2EE]" : ""}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(open ? null : index)}
-                  aria-expanded={open}
-                  className="flex w-full items-center gap-3 px-4 py-4 text-left"
-                >
-                  <span className="flex-1 text-[15px] text-[#1F2937]">
-                    {item.question}
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    className={`shrink-0 text-[#C3CAC0] transition-transform ${
-                      open ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {open ? (
-                  <p className="px-4 pb-4 text-[13px] leading-5 text-[#7B857B]">
-                    {item.answer}
-                  </p>
-                ) : null}
-              </div>
-            );
-          })}
+        <section className="mt-2 rounded-2xl bg-white px-4 shadow-[0_2px_10px_rgba(31,41,55,0.04)]">
+          {FAQ.map((item, index) => (
+            <div
+              key={item.question}
+              className={
+                index < FAQ.length - 1
+                  ? "border-b border-[#F0F2EE] py-4"
+                  : "py-4"
+              }
+            >
+              <p className="text-[15px] font-medium text-[#1F2937]">
+                {item.question}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-6 text-[#7B857B]">
+                {item.answer}
+              </p>
+            </div>
+          ))}
         </section>
 
         <button

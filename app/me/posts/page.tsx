@@ -68,6 +68,14 @@ export default function MyPostsPage() {
     if (!authLoading) void loadItems();
   }, [authLoading, loadItems]);
 
+  // 从「我的」页统计卡跳进来时带 ?tab=sold 之类，直接定位到对应页签
+  useEffect(() => {
+    const tabParam = new URLSearchParams(window.location.search).get("tab");
+    if (tabParam === "sold" || tabParam === "on_sale") {
+      setTab(tabParam);
+    }
+  }, []);
+
   const list = useMemo(
     () =>
       items.filter((item) => (item.status ?? "on_sale") === tab),

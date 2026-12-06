@@ -46,11 +46,11 @@ export default function BottomNav({ active }: BottomNavProps) {
         >
           <span className="flex h-6 w-6 items-center justify-center">
             <span
-              className={`flex h-[22px] w-[22px] items-center justify-center rounded-full border-[1.5px] ${
+              className={`flex h-[23px] w-[23px] items-center justify-center rounded-full border-[1.8px] ${
                 active === "publish" ? "border-brand" : "border-[#1F2937]"
               }`}
             >
-              <Plus size={13} strokeWidth={2} aria-hidden="true" />
+              <Plus size={13} strokeWidth={2.2} aria-hidden="true" />
             </span>
           </span>
           <span

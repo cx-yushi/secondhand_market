@@ -85,9 +85,12 @@ export default function FavoritesPage() {
               return (
                 <li
                   key={row.item_id}
-                  className="rounded-2xl bg-white p-3 shadow-[0_2px_10px_rgba(31,41,55,0.04)]"
+                  className="rounded-2xl bg-white shadow-[0_2px_10px_rgba(31,41,55,0.04)]"
                 >
-                  <Link href={`/item/${item.id}`} className="flex items-center gap-3">
+                  <Link
+                    href={`/item/${item.id}`}
+                    className="flex items-center gap-3 p-3"
+                  >
                     <img
                       src={item.images?.[0] ?? "/images/item-digital.svg"}
                       alt={item.title}

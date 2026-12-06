@@ -21,6 +21,7 @@ export default function ProfileEditPage() {
   const [nickname, setNickname] = useState("");
   const [building, setBuilding] = useState(BUILDINGS[0]);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [toast, setToast] = useState("");
   const [formError, setFormError] = useState("");
@@ -135,6 +136,7 @@ export default function ProfileEditPage() {
 
     await refreshProfile();
     setSaving(false);
+    setSaved(true);
     setToast("资料已保存");
   }
 
@@ -186,7 +188,10 @@ export default function ProfileEditPage() {
             </span>
             <input
               value={nickname}
-              onChange={(event) => setNickname(event.target.value)}
+              onChange={(event) => {
+                setNickname(event.target.value);
+                setSaved(false);
+              }}
               maxLength={12}
               aria-label="昵称"
               placeholder="输入昵称"
@@ -201,7 +206,10 @@ export default function ProfileEditPage() {
                 <button
                   key={item}
                   type="button"
-                  onClick={() => setBuilding(item)}
+                  onClick={() => {
+                    setBuilding(item);
+                    setSaved(false);
+                  }}
                   aria-pressed={building === item}
                   className={`h-9 rounded-full px-4 text-[14px] ${
                     building === item
@@ -225,10 +233,14 @@ export default function ProfileEditPage() {
         <button
           type="button"
           onClick={() => void handleSave()}
-          disabled={saving || loading}
-          className="mt-6 h-12 w-full rounded-[14px] bg-[#3DCF7E] text-[16px] font-semibold text-white active:opacity-90 disabled:opacity-60"
+          disabled={saving || loading || saved}
+          className={`mt-6 h-12 w-full rounded-[14px] text-[16px] font-semibold transition-colors ${
+            saved
+              ? "bg-[#EAF7E6] text-[#2F6B34]"
+              : "bg-[#3DCF7E] text-white active:opacity-90 disabled:opacity-60"
+          }`}
         >
-          {saving ? "保存中…" : "保存"}
+          {saving ? "保存中…" : saved ? "已保存" : "保存"}
         </button>
       </div>
 

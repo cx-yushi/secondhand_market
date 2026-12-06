@@ -25,6 +25,7 @@ import {
   sendMessage,
   type ChatMessageRow,
 } from "@/lib/chat";
+import { VIEWED_ITEMS_KEY } from "@/lib/constants";
 import {
   FAVORITES_TABLE,
   ORDERS_TABLE,
@@ -152,6 +153,26 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
       setSending(false);
     }
   }
+
+  // 记录浏览历史（本地，最多 20 条），供「我的 → 历史浏览」使用
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(VIEWED_ITEMS_KEY);
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      const ids = Array.isArray(parsed)
+        ? parsed.filter((value): value is number => typeof value === "number")
+        : [];
+
+      const next = [
+        product.id,
+        ...ids.filter((id) => id !== product.id),
+      ].slice(0, 20);
+
+      window.localStorage.setItem(VIEWED_ITEMS_KEY, JSON.stringify(next));
+    } catch {
+      // 浏览器禁用 localStorage 时忽略即可
+    }
+  }, [product.id]);
 
   useEffect(() => {
     const client = supabase;
@@ -535,10 +556,6 @@ export default function ItemDetailView({ product }: ItemDetailViewProps) {
               <div className="flex items-center justify-between">
                 <span className="text-[#8A928A]">交易方式</span>
                 <span className="text-[#1F2937]">宿舍楼下自提</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#8A928A]">数量</span>
-                <span className="text-[#1F2937]">1 件</span>
               </div>
               {product.supportsInspection ? (
                 <div className="flex items-center justify-between">
