@@ -173,22 +173,30 @@ export default function MyPostsPage() {
                       : "已售出"}
                   </span>
 
-                  <button
-                    type="button"
-                    onClick={() => void toggleStatus(item)}
-                    disabled={updatingId === item.id}
-                    className={`h-8 rounded-full px-3.5 text-[13px] font-medium disabled:opacity-60 ${
-                      (item.status ?? "on_sale") === "on_sale"
-                        ? "bg-[#F5F6F3] text-[#5B6573]"
-                        : "bg-[#EAF7E6] text-[#2F6B34]"
-                    }`}
-                  >
-                    {updatingId === item.id
-                      ? "更新中…"
-                      : (item.status ?? "on_sale") === "on_sale"
-                        ? "标记已售"
-                        : "重新上架"}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/publish?edit=${item.id}`}
+                      className="flex h-8 items-center rounded-full border border-[#E3E7E0] px-3.5 text-[13px] font-medium text-[#5B6573]"
+                    >
+                      编辑
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => void toggleStatus(item)}
+                      disabled={updatingId === item.id}
+                      className={`h-8 rounded-full px-3.5 text-[13px] font-medium disabled:opacity-60 ${
+                        (item.status ?? "on_sale") === "on_sale"
+                          ? "bg-[#F5F6F3] text-[#5B6573]"
+                          : "bg-[#EAF7E6] text-[#2F6B34]"
+                      }`}
+                    >
+                      {updatingId === item.id
+                        ? "更新中…"
+                        : (item.status ?? "on_sale") === "on_sale"
+                          ? "标记已售"
+                          : "重新上架"}
+                    </button>
+                  </div>
                 </div>
               </li>
             ))}

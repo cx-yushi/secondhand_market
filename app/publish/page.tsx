@@ -30,7 +30,7 @@ type SheetKind = "category" | "building" | "trade" | null;
 type PickedImage = {
   id: string;
   url: string;
-  file: File;
+  file: File | null;
 };
 
 export default function PublishPage() {
@@ -50,6 +50,8 @@ export default function PublishPage() {
   const [titleError, setTitleError] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [loadingItem, setLoadingItem] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlsRef = useRef<string[]>([]);
@@ -60,6 +62,84 @@ export default function PublishPage() {
       urls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, []);
+
+  // 带 ?edit=<id> 进入时，读取自己的商品并预填表单
+  useEffect(() => {
+    const client = supabase;
+    if (!client || !user) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const editId = Number(params.get("edit"));
+    if (!Number.isFinite(editId) || editId <= 0) return;
+
+    let active = true;
+
+    async function loadItem() {
+      setLoadingItem(true);
+
+      const { data, error: loadError } = await client!
+        .from(ITEMS_TABLE)
+        .select(
+          "id, seller_id, title, description, price_cents, images, category, building, trade_method, supports_inspection",
+        )
+        .eq("id", editId)
+        .maybeSingle();
+
+      if (!active) return;
+
+      if (loadError || !data) {
+        setSubmitError("商品不存在或已被删除");
+        setLoadingItem(false);
+        return;
+      }
+      if (data.seller_id !== user!.id) {
+        setSubmitError("只能编辑自己发布的商品");
+        setLoadingItem(false);
+        return;
+      }
+
+      setEditingId(data.id as number);
+      setTitle((data.title as string) ?? "");
+      setDescription((data.description as string) ?? "");
+      setPrice(
+        typeof data.price_cents === "number"
+          ? String(data.price_cents / 100)
+          : "",
+      );
+      setImages(
+        ((data.images as string[] | null) ?? []).slice(0, MAX_IMAGES).map(
+          (url, index) => ({
+            id: `existing-${index}-${url}`,
+            url,
+            file: null,
+          }),
+        ),
+      );
+      if (
+        typeof data.category === "string" &&
+        (CATEGORIES as string[]).includes(data.category)
+      ) {
+        setCategory(data.category as Category);
+      }
+      if (typeof data.building === "string" && data.building) {
+        setBuilding(data.building);
+      }
+      if (
+        typeof data.trade_method === "string" &&
+        TRADE_METHODS.includes(data.trade_method)
+      ) {
+        setTradeMethod(data.trade_method);
+      }
+      setInspection(Boolean(data.supports_inspection));
+      setLoadingItem(false);
+    }
+
+    void loadItem();
+
+    return () => {
+      active = false;
+    };
+  }, [user]);
 
   function handlePickImages(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
@@ -96,7 +176,7 @@ export default function PublishPage() {
   function handleRemoveImage(id: string) {
     setImages((prev) => {
       const target = prev.find((image) => image.id === id);
-      if (target) {
+      if (target?.file) {
         URL.revokeObjectURL(target.url);
         objectUrlsRef.current = objectUrlsRef.current.filter(
           (url) => url !== target.url,
@@ -135,9 +215,14 @@ export default function PublishPage() {
     setSubmitting(true);
 
     try {
-      const imageUrls: string[] = [];
+      const keptUrls = images
+        .filter((image) => !image.file)
+        .map((image) => image.url);
+      const uploadedUrls: string[] = [];
 
       for (const [index, image] of images.entries()) {
+        if (!image.file) continue;
+
         const extension =
           image.file.name.split(".").pop()?.toLowerCase() || "jpg";
         const path = `${Date.now()}-${index}-${Math.random()
@@ -160,11 +245,12 @@ export default function PublishPage() {
           .from(ITEM_IMAGES_BUCKET)
           .getPublicUrl(path);
 
-        imageUrls.push(data.publicUrl);
+        uploadedUrls.push(data.publicUrl);
       }
 
-      const { error: insertError } = await supabase.from(ITEMS_TABLE).insert({
-        seller_id: user.id,
+      const imageUrls = [...keptUrls, ...uploadedUrls].slice(0, MAX_IMAGES);
+
+      const payload = {
         title: title.trim(),
         description: description.trim(),
         price_cents: Math.round(Number(price) * 100),
@@ -173,7 +259,31 @@ export default function PublishPage() {
         category,
         supports_inspection: inspection,
         trade_method: tradeMethod,
-      });
+      };
+
+      if (editingId) {
+        const { data: updated, error: updateError } = await supabase
+          .from(ITEMS_TABLE)
+          .update(payload)
+          .eq("id", editingId)
+          .select("id");
+
+        if (updateError || !updated || updated.length === 0) {
+          throw new Error(
+            updateError
+              ? `保存失败：${updateError.message}`
+              : "保存失败：没有权限修改这条商品",
+          );
+        }
+
+        router.push(`/item/${editingId}`);
+        router.refresh();
+        return;
+      }
+
+      const { error: insertError } = await supabase
+        .from(ITEMS_TABLE)
+        .insert({ seller_id: user.id, ...payload });
 
       if (insertError) {
         throw new Error(`发布失败：${insertError.message}`);
@@ -210,10 +320,14 @@ export default function PublishPage() {
     <main className="relative min-h-dvh bg-[#F4F5F1] pb-[calc(84px+env(safe-area-inset-bottom))]">
       <header className="sticky top-0 z-30 bg-[linear-gradient(180deg,#D9F5A6_0%,#F4F5F1_100%)] px-5 pb-4 pt-6">
         <h1 className="text-[24px] font-bold tracking-[-0.01em] text-[#17251A]">
-          发布闲置
+          {editingId ? "编辑闲置" : "发布闲置"}
         </h1>
         <p className="mt-1 text-[13px] text-[#5B6573]">
-          拍几张实拍图，同校同学更容易下单
+          {loadingItem
+            ? "正在加载商品信息…"
+            : editingId
+              ? "修改后会立即同步到商品页"
+              : "拍几张实拍图，同校同学更容易下单"}
         </p>
       </header>
 
@@ -433,7 +547,13 @@ export default function PublishPage() {
           disabled={submitting}
           className="mt-5 h-12 w-full rounded-full bg-[#3DCF7E] text-[16px] font-semibold text-white shadow-[0_6px_16px_rgba(61,207,126,0.28)] active:opacity-90 disabled:opacity-60"
         >
-          {submitting ? "发布中…" : "确认发布"}
+          {submitting
+            ? editingId
+              ? "保存中…"
+              : "发布中…"
+            : editingId
+              ? "保存修改"
+              : "确认发布"}
         </button>
       </form>
 
