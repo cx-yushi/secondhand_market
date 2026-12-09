@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:rls": "node tests/rls.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "test": "npm run test:rls && npm run test:ui"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
@@ -23,6 +26,7 @@
     "@types/react-dom": "latest",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.4.6",
+    "playwright-core": "^1.65.2",
     "tailwindcss": "latest",
     "typescript": "latest"
   },

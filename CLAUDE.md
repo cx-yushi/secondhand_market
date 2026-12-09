@@ -145,6 +145,9 @@ npm run dev            # 本地开发，监听 0.0.0.0:3000（手机同 Wi-Fi �
 npm run build          # 生产构建
 npm run lint           # ESLint（当前 0 error / 19 warning）
 npx tsc --noEmit       # 类型检查
+npm run test:rls       # RLS 反例测试（直连真实 Supabase）
+npm run test:ui        # 375px / 430px 回流检查（需 dev server 与本机 Edge）
+npm test               # 两套一起跑；结束会打印测试数据清理 SQL
 ```
 
 > 未配置本地 Supabase CLI（`supabase db reset` / `gen types` 暂时用不了），数据库变更通过 `supabase/migrations/` 在 Dashboard SQL Editor 手动执行。
